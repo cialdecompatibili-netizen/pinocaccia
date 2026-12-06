@@ -28,9 +28,9 @@ Le voci stanno tutte nell'HTML (utile ai motori di ricerca): JS nasconde solo le
     {%- assign img = d.foto -%}
     <li class="enc-item" data-l="{{ d.title | slice: 0 | upcase }}" data-q="{{ d.title | append: ' ' | append: d.alias | append: ' ' | append: d.description | downcase | escape }}">
       <a href="{{ d.url | relative_url }}">
-        {%- if img -%}<span class="enc-thumb"><img src="{% if img contains '://' %}{{ img }}{% else %}{{ img | relative_url }}{% endif %}" alt="" loading="lazy"></span>{%- endif -%}
-        <span class="enc-t">{{ d.title }}</span>
-        {%- if d.description -%}<span class="enc-d">{{ d.description | truncate: 140 }}</span>{%- endif -%}
+        {%- if img -%}<span class="enc-thumb"><img src="{% if img contains '://' %}{{ img }}{% else %}{{ img | relative_url }}{% endif %}" alt="" loading="lazy"></span>{%- else -%}<span class="enc-thumb enc-nofoto" aria-hidden="true">{{ e.icona }}</span>{%- endif -%}
+        <span class="enc-body"><span class="enc-t">{{ d.title }}</span>
+        {%- if d.description -%}<span class="enc-d">{{ d.description | truncate: 160 }}</span>{%- endif -%}</span>
       </a>
     </li>
     {%- endfor -%}
