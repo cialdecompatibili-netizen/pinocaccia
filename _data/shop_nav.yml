@@ -1,6 +1,11 @@
 # Voci del dropdown Shop nella navbar
-# Editabile dall'admin — si riflette automaticamente sul sito
 
-categories: []
+categories:
+  - title: "Caccia"
+    url: /negozio/categoria/caccia/
+  - title: "Militare"
+    url: /negozio/categoria/militare/
+  - title: "Campeggio"
+    url: /negozio/categoria/campeggio/
 
 featured: []

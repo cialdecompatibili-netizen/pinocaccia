@@ -17,15 +17,16 @@ Le classi nz-* e i testi italiani dentro elementi nz-* sono tradotti da shop-i18
 {%- else -%}
 {%- assign nz_figli = site.data.catalogo.categorie | where: 'genitore', nz_k.id -%}
 {%- if nz_k.genitore -%}{%- assign nz_pad = site.data.catalogo.categorie | where: 'id', nz_k.genitore | first -%}{%- endif -%}
+{%- if nz_pad.genitore -%}{%- assign nz_nonno = site.data.catalogo.categorie | where: 'id', nz_pad.genitore | first -%}{%- endif -%}
 {%- assign nz_ids = nz_k.id -%}
-{%- for f in nz_figli -%}{%- assign nz_ids = nz_ids | append: ',' | append: f.id -%}{%- endfor -%}
+{%- for f in nz_figli -%}{%- assign nz_ids = nz_ids | append: ',' | append: f.id -%}{%- assign nz_nip = site.data.catalogo.categorie | where: 'genitore', f.id -%}{%- for g in nz_nip -%}{%- assign nz_ids = nz_ids | append: ',' | append: g.id -%}{%- endfor -%}{%- endfor -%}
 {%- assign nz_ids_a = nz_ids | split: ',' -%}
 <div id="negozio" data-tracker="{{ site.ordini.tracker }}" data-worker="">
-<nav class="nz-brd" aria-label="Percorso"><a href="{{ nz_u_shop }}">Negozio</a>{% if nz_pad %} &rsaquo; <a href="{% include shop-url.html k="cat" id=nz_pad.id %}">{{ nz_pad.tr[page.lang].nome | default: nz_pad.nome }}</a>{% endif %} &rsaquo; <span>{{ nz_k.tr[page.lang].nome | default: nz_k.nome }}</span></nav>
+<nav class="nz-brd" aria-label="Percorso"><a href="{{ nz_u_shop }}">Negozio</a>{% if nz_nonno %} &rsaquo; <a href="{% include shop-url.html k="cat" id=nz_nonno.id %}">{{ nz_nonno.tr[page.lang].nome | default: nz_nonno.nome }}</a>{% endif %}{% if nz_pad %} &rsaquo; <a href="{% include shop-url.html k="cat" id=nz_pad.id %}">{{ nz_pad.tr[page.lang].nome | default: nz_pad.nome }}</a>{% endif %} &rsaquo; <span>{{ nz_k.tr[page.lang].nome | default: nz_k.nome }}</span></nav>
 <div class="nz-pills"><a class="nz-cpill" href="{{ nz_u_shop }}">Tutti</a>
 {%- for c in site.data.catalogo.categorie -%}
 {%- unless c.genitore -%}
-<a class="nz-cpill{% if c.id == nz_k.id or c.id == nz_k.genitore %} on{% endif %}" href="{% include shop-url.html k="cat" id=c.id %}">{{ c.icona }} {{ c.tr[page.lang].nome | default: c.nome }}</a>
+<a class="nz-cpill{% if c.id == nz_k.id or c.id == nz_k.genitore or c.id == nz_nonno.id %} on{% endif %}" href="{% include shop-url.html k="cat" id=c.id %}">{{ c.icona }} {{ c.tr[page.lang].nome | default: c.nome }}</a>
 {%- endunless -%}
 {%- endfor %}
 </div>

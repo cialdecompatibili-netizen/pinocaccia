@@ -1,6 +1,14 @@
 [
   {
-    "nome": "esempio",
-    "slug": "esempio"
+    "nome": "Caccia",
+    "slug": "caccia"
+  },
+  {
+    "nome": "Militare",
+    "slug": "militare"
+  },
+  {
+    "nome": "Campeggio",
+    "slug": "campeggio"
   }
 ]

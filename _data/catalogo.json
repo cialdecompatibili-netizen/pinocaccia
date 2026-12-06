@@ -2,35 +2,552 @@
   "_nota": "Catalogo dello shop (serve solo con ecommerce: true in _config.yml). Prezzi in CENTESIMI. Ogni prodotto/categoria ha anche una pagina in _negozio/ (layout negozio-prodotto con pid=<id>, negozio-categoria con cid=<id>). L'id categoria e' riservato. tipo: digitale (niente spedizione) o fisico. visibile:false nasconde senza cancellare. TRADUZIONI: ogni categoria/prodotto puo' avere \"tr\": {\"en\": {\"nome\": \"...\", \"descrizione\": \"...\", \"descrizione_completa\": \"...\"}}; campo mancante = si usa l'italiano.",
   "categorie": [
     {
-      "nome": "Esempio",
-      "id": "esempio",
-      "icona": "🛍️",
+      "nome": "Caccia",
+      "id": "caccia",
+      "icona": "🦌",
       "tr": {
         "en": {
-          "nome": "Example"
+          "nome": "Hunting"
+        }
+      }
+    },
+    {
+      "nome": "Abbigliamento",
+      "id": "caccia-abbigliamento",
+      "icona": "",
+      "genitore": "caccia",
+      "tr": {
+        "en": {
+          "nome": "Clothing"
+        }
+      }
+    },
+    {
+      "nome": "Giubbotti",
+      "id": "caccia-abbigliamento-giubbotti",
+      "icona": "",
+      "genitore": "caccia-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "Jackets"
+        }
+      }
+    },
+    {
+      "nome": "Pantaloni",
+      "id": "caccia-abbigliamento-pantaloni",
+      "icona": "",
+      "genitore": "caccia-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "Trousers"
+        }
+      }
+    },
+    {
+      "nome": "Camicie e maglie",
+      "id": "caccia-abbigliamento-camicie-e-maglie",
+      "icona": "",
+      "genitore": "caccia-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "Shirts and sweaters"
+        }
+      }
+    },
+    {
+      "nome": "Cappelli e guanti",
+      "id": "caccia-abbigliamento-cappelli-e-guanti",
+      "icona": "",
+      "genitore": "caccia-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "Hats and gloves"
+        }
+      }
+    },
+    {
+      "nome": "Calzature",
+      "id": "caccia-calzature",
+      "icona": "",
+      "genitore": "caccia",
+      "tr": {
+        "en": {
+          "nome": "Footwear"
+        }
+      }
+    },
+    {
+      "nome": "Stivali",
+      "id": "caccia-calzature-stivali",
+      "icona": "",
+      "genitore": "caccia-calzature",
+      "tr": {
+        "en": {
+          "nome": "Boots"
+        }
+      }
+    },
+    {
+      "nome": "Scarponi",
+      "id": "caccia-calzature-scarponi",
+      "icona": "",
+      "genitore": "caccia-calzature",
+      "tr": {
+        "en": {
+          "nome": "Hiking boots"
+        }
+      }
+    },
+    {
+      "nome": "Calze",
+      "id": "caccia-calzature-calze",
+      "icona": "",
+      "genitore": "caccia-calzature",
+      "tr": {
+        "en": {
+          "nome": "Socks"
+        }
+      }
+    },
+    {
+      "nome": "Ottiche",
+      "id": "caccia-ottiche",
+      "icona": "",
+      "genitore": "caccia",
+      "tr": {
+        "en": {
+          "nome": "Optics"
+        }
+      }
+    },
+    {
+      "nome": "Binocoli",
+      "id": "caccia-ottiche-binocoli",
+      "icona": "",
+      "genitore": "caccia-ottiche",
+      "tr": {
+        "en": {
+          "nome": "Binoculars"
+        }
+      }
+    },
+    {
+      "nome": "Cannocchiali",
+      "id": "caccia-ottiche-cannocchiali",
+      "icona": "",
+      "genitore": "caccia-ottiche",
+      "tr": {
+        "en": {
+          "nome": "Spotting scopes"
+        }
+      }
+    },
+    {
+      "nome": "Telemetri",
+      "id": "caccia-ottiche-telemetri",
+      "icona": "",
+      "genitore": "caccia-ottiche",
+      "tr": {
+        "en": {
+          "nome": "Rangefinders"
+        }
+      }
+    },
+    {
+      "nome": "Accessori",
+      "id": "caccia-accessori",
+      "icona": "",
+      "genitore": "caccia",
+      "tr": {
+        "en": {
+          "nome": "Accessories"
+        }
+      }
+    },
+    {
+      "nome": "Zaini e borse",
+      "id": "caccia-accessori-zaini-e-borse",
+      "icona": "",
+      "genitore": "caccia-accessori",
+      "tr": {
+        "en": {
+          "nome": "Backpacks and bags"
+        }
+      }
+    },
+    {
+      "nome": "Richiami",
+      "id": "caccia-accessori-richiami",
+      "icona": "",
+      "genitore": "caccia-accessori",
+      "tr": {
+        "en": {
+          "nome": "Game calls"
+        }
+      }
+    },
+    {
+      "nome": "Coltelli",
+      "id": "caccia-accessori-coltelli",
+      "icona": "",
+      "genitore": "caccia-accessori",
+      "tr": {
+        "en": {
+          "nome": "Knives"
+        }
+      }
+    },
+    {
+      "nome": "Cinturoni",
+      "id": "caccia-accessori-cinturoni",
+      "icona": "",
+      "genitore": "caccia-accessori",
+      "tr": {
+        "en": {
+          "nome": "Belts"
+        }
+      }
+    },
+    {
+      "nome": "Militare",
+      "id": "militare",
+      "icona": "🪖",
+      "tr": {
+        "en": {
+          "nome": "Military"
+        }
+      }
+    },
+    {
+      "nome": "Abbigliamento",
+      "id": "militare-abbigliamento",
+      "icona": "",
+      "genitore": "militare",
+      "tr": {
+        "en": {
+          "nome": "Clothing"
+        }
+      }
+    },
+    {
+      "nome": "Giubbotti",
+      "id": "militare-abbigliamento-giubbotti",
+      "icona": "",
+      "genitore": "militare-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "Jackets"
+        }
+      }
+    },
+    {
+      "nome": "Pantaloni",
+      "id": "militare-abbigliamento-pantaloni",
+      "icona": "",
+      "genitore": "militare-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "Trousers"
+        }
+      }
+    },
+    {
+      "nome": "Magliette",
+      "id": "militare-abbigliamento-magliette",
+      "icona": "",
+      "genitore": "militare-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "T-shirts"
+        }
+      }
+    },
+    {
+      "nome": "Mimetiche",
+      "id": "militare-abbigliamento-mimetiche",
+      "icona": "",
+      "genitore": "militare-abbigliamento",
+      "tr": {
+        "en": {
+          "nome": "Camouflage sets"
+        }
+      }
+    },
+    {
+      "nome": "Surplus",
+      "id": "militare-surplus",
+      "icona": "",
+      "genitore": "militare",
+      "tr": {
+        "en": {
+          "nome": "Surplus"
+        }
+      }
+    },
+    {
+      "nome": "Giacche surplus",
+      "id": "militare-surplus-giacche-surplus",
+      "icona": "",
+      "genitore": "militare-surplus",
+      "tr": {
+        "en": {
+          "nome": "Surplus jackets"
+        }
+      }
+    },
+    {
+      "nome": "Pantaloni surplus",
+      "id": "militare-surplus-pantaloni-surplus",
+      "icona": "",
+      "genitore": "militare-surplus",
+      "tr": {
+        "en": {
+          "nome": "Surplus trousers"
+        }
+      }
+    },
+    {
+      "nome": "Zaini surplus",
+      "id": "militare-surplus-zaini-surplus",
+      "icona": "",
+      "genitore": "militare-surplus",
+      "tr": {
+        "en": {
+          "nome": "Surplus backpacks"
+        }
+      }
+    },
+    {
+      "nome": "Accessori surplus",
+      "id": "militare-surplus-accessori-surplus",
+      "icona": "",
+      "genitore": "militare-surplus",
+      "tr": {
+        "en": {
+          "nome": "Surplus accessories"
+        }
+      }
+    },
+    {
+      "nome": "Equipaggiamento",
+      "id": "militare-equipaggiamento",
+      "icona": "",
+      "genitore": "militare",
+      "tr": {
+        "en": {
+          "nome": "Gear"
+        }
+      }
+    },
+    {
+      "nome": "Zaini tattici",
+      "id": "militare-equipaggiamento-zaini-tattici",
+      "icona": "",
+      "genitore": "militare-equipaggiamento",
+      "tr": {
+        "en": {
+          "nome": "Tactical backpacks"
+        }
+      }
+    },
+    {
+      "nome": "Tasche e giberne",
+      "id": "militare-equipaggiamento-tasche-e-giberne",
+      "icona": "",
+      "genitore": "militare-equipaggiamento",
+      "tr": {
+        "en": {
+          "nome": "Pouches"
+        }
+      }
+    },
+    {
+      "nome": "Cinturoni tattici",
+      "id": "militare-equipaggiamento-cinturoni-tattici",
+      "icona": "",
+      "genitore": "militare-equipaggiamento",
+      "tr": {
+        "en": {
+          "nome": "Tactical belts"
+        }
+      }
+    },
+    {
+      "nome": "Guanti tattici",
+      "id": "militare-equipaggiamento-guanti-tattici",
+      "icona": "",
+      "genitore": "militare-equipaggiamento",
+      "tr": {
+        "en": {
+          "nome": "Tactical gloves"
+        }
+      }
+    },
+    {
+      "nome": "Campeggio",
+      "id": "campeggio",
+      "icona": "⛺",
+      "tr": {
+        "en": {
+          "nome": "Camping"
+        }
+      }
+    },
+    {
+      "nome": "Tende e teli",
+      "id": "campeggio-tende-e-teli",
+      "icona": "",
+      "genitore": "campeggio",
+      "tr": {
+        "en": {
+          "nome": "Tents and tarps"
+        }
+      }
+    },
+    {
+      "nome": "Tende",
+      "id": "campeggio-tende-e-teli-tende",
+      "icona": "",
+      "genitore": "campeggio-tende-e-teli",
+      "tr": {
+        "en": {
+          "nome": "Tents"
+        }
+      }
+    },
+    {
+      "nome": "Teli e amache",
+      "id": "campeggio-tende-e-teli-teli-e-amache",
+      "icona": "",
+      "genitore": "campeggio-tende-e-teli",
+      "tr": {
+        "en": {
+          "nome": "Tarps and hammocks"
+        }
+      }
+    },
+    {
+      "nome": "Dormire",
+      "id": "campeggio-dormire",
+      "icona": "",
+      "genitore": "campeggio",
+      "tr": {
+        "en": {
+          "nome": "Sleeping"
+        }
+      }
+    },
+    {
+      "nome": "Sacchi a pelo",
+      "id": "campeggio-dormire-sacchi-a-pelo",
+      "icona": "",
+      "genitore": "campeggio-dormire",
+      "tr": {
+        "en": {
+          "nome": "Sleeping bags"
+        }
+      }
+    },
+    {
+      "nome": "Materassini",
+      "id": "campeggio-dormire-materassini",
+      "icona": "",
+      "genitore": "campeggio-dormire",
+      "tr": {
+        "en": {
+          "nome": "Sleeping mats"
+        }
+      }
+    },
+    {
+      "nome": "Cucina da campo",
+      "id": "campeggio-cucina-da-campo",
+      "icona": "",
+      "genitore": "campeggio",
+      "tr": {
+        "en": {
+          "nome": "Camp kitchen"
+        }
+      }
+    },
+    {
+      "nome": "Gavette e pentole",
+      "id": "campeggio-cucina-da-campo-gavette-e-pentole",
+      "icona": "",
+      "genitore": "campeggio-cucina-da-campo",
+      "tr": {
+        "en": {
+          "nome": "Mess tins and pots"
+        }
+      }
+    },
+    {
+      "nome": "Borracce",
+      "id": "campeggio-cucina-da-campo-borracce",
+      "icona": "",
+      "genitore": "campeggio-cucina-da-campo",
+      "tr": {
+        "en": {
+          "nome": "Water bottles"
+        }
+      }
+    },
+    {
+      "nome": "Fornelli",
+      "id": "campeggio-cucina-da-campo-fornelli",
+      "icona": "",
+      "genitore": "campeggio-cucina-da-campo",
+      "tr": {
+        "en": {
+          "nome": "Stoves"
+        }
+      }
+    },
+    {
+      "nome": "Illuminazione",
+      "id": "campeggio-illuminazione",
+      "icona": "",
+      "genitore": "campeggio",
+      "tr": {
+        "en": {
+          "nome": "Lighting"
+        }
+      }
+    },
+    {
+      "nome": "Torce",
+      "id": "campeggio-illuminazione-torce",
+      "icona": "",
+      "genitore": "campeggio-illuminazione",
+      "tr": {
+        "en": {
+          "nome": "Flashlights"
+        }
+      }
+    },
+    {
+      "nome": "Lanterne",
+      "id": "campeggio-illuminazione-lanterne",
+      "icona": "",
+      "genitore": "campeggio-illuminazione",
+      "tr": {
+        "en": {
+          "nome": "Lanterns"
+        }
+      }
+    },
+    {
+      "nome": "Frontali",
+      "id": "campeggio-illuminazione-frontali",
+      "icona": "",
+      "genitore": "campeggio-illuminazione",
+      "tr": {
+        "en": {
+          "nome": "Headlamps"
         }
       }
     }
   ],
-  "prodotti": [
-    {
-      "tipo": "digitale",
-      "id": "prodotto-esempio",
-      "nome": "Prodotto di esempio",
-      "categoria": "esempio",
-      "prezzo_centesimi": 1000,
-      "descrizione": "Descrizione breve del prodotto di esempio.",
-      "descrizione_completa": "Descrizione completa del prodotto.\nOgni riga diventa un paragrafo.",
-      "immagine": "",
-      "icona": "🛍️",
-      "visibile": true,
-      "tr": {
-        "en": {
-          "nome": "Example product",
-          "descrizione": "Short description of the example product.",
-          "descrizione_completa": "Full description of the product.\nEach line becomes a paragraph."
-        }
-      }
-    }
-  ]
+  "prodotti": []
 }
