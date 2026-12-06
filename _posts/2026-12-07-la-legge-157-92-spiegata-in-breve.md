@@ -25,6 +25,6 @@ Ogni Regione approva il proprio calendario con specie, periodi, giornate, carnie
 
 ## Dove controllare
 
-Il testo che vale è sempre quello pubblicato dalla tua Regione. Nelle [pagine regionali](/calendari-venatori/) trovi il collegamento alla fonte ufficiale, e [qui spieghiamo come leggere un calendario](/blog/come-leggere-un-calendario-venatorio/).
+Il testo che vale è sempre quello pubblicato dalla tua Regione. Nelle [pagine regionali]({{ '/calendari-venatori/' | relative_url }}) trovi il collegamento alla fonte ufficiale, e [qui spieghiamo come leggere un calendario]({{ '/blog/come-leggere-un-calendario-venatorio/' | relative_url }}).
 
 *Questo articolo è informativo e non sostituisce il testo di legge.*

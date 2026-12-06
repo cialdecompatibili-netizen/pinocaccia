@@ -45,10 +45,7 @@ author:
   name: "Nome autore"
   avatar: "/assets/images/autore-segnaposto.svg"
   bio: "Scrivi qui una breve presentazione dell'autore o del sito: chi sei, di cosa ti occupi e come contattarti."
-  links:
-    - label: "Contatti"
-      icon: "fas fa-fw fa-envelope"
-      url: "/contatti/"
+  links: []
 
 social:
   links: []
