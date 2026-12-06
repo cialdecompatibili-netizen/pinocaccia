@@ -32,3 +32,10 @@ Aggiornato 7 dicembre 2026.
 - Testi riscritti, mai copiati dagli altri siti.
 - Ogni pagina normativa: data di aggiornamento + link alla fonte ufficiale.
 - Nessuna password o token nel repo.
+
+## Da verificare subito (prossima sessione)
+- Link a https://cialdecompatibili-netizen.github.io (senza /pinocaccia/) presente in tutte le pagine: trovare da dove arriva (probabile tema o site-name) e correggerlo.
+- Ricontrollare il sito live dopo il deploy: calendari 4x5, articoli normativa, link Contatti dell'autore.
+- Crawler per i link rotti: C:\Users\mirco\Desktop\claudetemp\crawl2.py (cerca i link senza /pinocaccia/).
+- Calendari: il Lazio ha un ricorso al TAR, verificare che il testo sia ancora in vigore.
+- Repo prestatemplate (privata) creata con solo README: https://github.com/cialdecompatibili-netizen/prestatemplate
