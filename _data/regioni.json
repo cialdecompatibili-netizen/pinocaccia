@@ -19,13 +19,13 @@
     "capoluogo": "Potenza",
     "lat": 40.64,
     "lon": 15.8,
-    "stagione": "",
+    "stagione": "2026/2027",
     "apertura": "",
     "chiusura": "",
     "periodi": [],
-    "note": "",
-    "fonte": "",
-    "aggiornato": ""
+    "note": "Allegato A del calendario venatorio regionale 2026/2027.",
+    "fonte": "https://agricoltura.regione.basilicata.it/wp-content/uploads/2026/06/Allegato_A-_calendario_venatorio26-27.pdf",
+    "aggiornato": "7 dicembre 2026"
   },
   {
     "nome": "Calabria",
@@ -61,13 +61,13 @@
     "capoluogo": "Bologna",
     "lat": 44.49,
     "lon": 11.34,
-    "stagione": "",
+    "stagione": "2026/2027",
     "apertura": "",
     "chiusura": "",
     "periodi": [],
-    "note": "",
-    "fonte": "",
-    "aggiornato": ""
+    "note": "Delibera della Giunta regionale n. 858 del 25 maggio 2026, pubblicata nel BUR n. 138 del 1 giugno 2026.",
+    "fonte": "https://bur.regione.emilia-romagna.it/area-bollettini/n-138-del-01-06-2026-parte-seconda/bollettino_view/++widget++form.widgets.pdf_firmato/@@download",
+    "aggiornato": "7 dicembre 2026"
   },
   {
     "nome": "Friuli-Venezia Giulia",
@@ -89,13 +89,13 @@
     "capoluogo": "Roma",
     "lat": 41.9,
     "lon": 12.5,
-    "stagione": "",
+    "stagione": "2026/2027",
     "apertura": "",
     "chiusura": "",
     "periodi": [],
-    "note": "",
+    "note": "Calendario venatorio e regolamento 2026/2027 pubblicati nel BUR Lazio n. 49 del 18 giugno 2026. Contro il provvedimento è stato presentato un ricorso al TAR Lazio: verifica sempre che il testo sia ancora in vigore.",
     "fonte": "",
-    "aggiornato": ""
+    "aggiornato": "7 dicembre 2026"
   },
   {
     "nome": "Liguria",
@@ -117,13 +117,13 @@
     "capoluogo": "Milano",
     "lat": 45.46,
     "lon": 9.19,
-    "stagione": "",
+    "stagione": "2026/2027",
     "apertura": "",
     "chiusura": "",
     "periodi": [],
-    "note": "",
-    "fonte": "",
-    "aggiornato": ""
+    "note": "Le disposizioni integrative al calendario 2026/2027 distinguono le regole comuni a tutta la regione (esclusa la provincia di Sondrio) da quelle locali. Sono soggette alla valutazione d'incidenza (decreto n. 6654/2026).",
+    "fonte": "https://www.regione.lombardia.it/agricoltura/fauna-selvatica-e-caccia/informazioni-pratiche-per-il-cacciatore",
+    "aggiornato": "7 dicembre 2026"
   },
   {
     "nome": "Marche",
@@ -159,13 +159,13 @@
     "capoluogo": "Torino",
     "lat": 45.07,
     "lon": 7.69,
-    "stagione": "",
+    "stagione": "2026/2027",
     "apertura": "",
     "chiusura": "",
     "periodi": [],
-    "note": "",
-    "fonte": "",
-    "aggiornato": ""
+    "note": "D.G.R. n. 2-2646 del 9 giugno 2026. Cinghiale: caccia programmata dal 20 settembre 2026 al 20 gennaio 2027 oppure dal 1 ottobre 2026 al 31 gennaio 2027; nelle zone di restrizione per peste suina africana, modifiche successive permettono la caccia dal 1 settembre 2026 al 28 febbraio 2027. Controlla sempre gli aggiornamenti sul sito regionale.",
+    "fonte": "https://www.regione.piemonte.it/web/node/213",
+    "aggiornato": "7 dicembre 2026"
   },
   {
     "nome": "Puglia",
@@ -215,13 +215,13 @@
     "capoluogo": "Firenze",
     "lat": 43.77,
     "lon": 11.25,
-    "stagione": "",
+    "stagione": "2026/2027",
     "apertura": "",
     "chiusura": "",
     "periodi": [],
-    "note": "",
-    "fonte": "",
-    "aggiornato": ""
+    "note": "Delibera n. 679 dell'8 giugno 2026. Sul sito regionale: calendario in PDF, piani di prelievo di capriolo, daino, muflone e cervo, prelievi in deroga (piccione, storno, tortora dal collare).",
+    "fonte": "https://www.regione.toscana.it/it/-/stagione-venatoria-2026-2027",
+    "aggiornato": "7 dicembre 2026"
   },
   {
     "nome": "Trentino-Alto Adige",
@@ -271,12 +271,12 @@
     "capoluogo": "Venezia",
     "lat": 45.44,
     "lon": 12.32,
-    "stagione": "",
+    "stagione": "2026/2027",
     "apertura": "",
     "chiusura": "",
     "periodi": [],
-    "note": "",
-    "fonte": "",
-    "aggiornato": ""
+    "note": "Calendario 2026-2027 approvato dalla Giunta regionale il 14 maggio 2026, in accordo con ISPRA e con il Comitato tecnico faunistico-venatorio nazionale. Pubblicato con largo anticipo rispetto ai termini previsti.",
+    "fonte": "https://www.regione.veneto.it/article-detail?articleId=14352233",
+    "aggiornato": "7 dicembre 2026"
   }
 ]

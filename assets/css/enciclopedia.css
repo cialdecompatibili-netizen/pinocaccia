@@ -35,3 +35,7 @@
 .enc-item .enc-t{font-size:1.25rem}.enc-item .enc-d{font-size:.95rem;opacity:.8}
 @media(max-width:600px){.enc-item a{flex-direction:column}.enc-item .enc-thumb{flex:0 0 auto;max-width:none;width:100%;height:200px}}
 .enc-tab{width:100%;border-collapse:collapse;margin:1rem 0}.enc-tab th,.enc-tab td{border-bottom:1px solid #ddd;padding:.5rem;text-align:left}
+
+.enc-grid4{grid-template-columns:repeat(4,1fr);max-width:1000px;margin-left:auto;margin-right:auto}
+.enc-grid4 .enc-card{text-align:center;justify-content:center;min-height:84px}
+@media(max-width:900px){.enc-grid4{grid-template-columns:repeat(2,1fr)}}

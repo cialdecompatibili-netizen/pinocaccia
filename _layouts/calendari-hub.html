@@ -5,7 +5,7 @@ layout: default
 <div id="main" role="main" class="enc">
   <nav class="enc-bc"><a href="{{ '/' | relative_url }}">Home</a><span>&rsaquo;</span>Calendari venatori</nav>
   <header class="enc-head"><h1>Calendari venatori</h1><p class="enc-lead">Scegli la tua regione: periodi di caccia, orari e link ufficiali.</p></header>
-  <div class="enc-grid">
+  <div class="enc-grid enc-grid4">
   {%- for r in site.data.regioni -%}
     <a class="enc-card" href="{{ '/calendari-venatori/' | append: r.slug | append: '/' | relative_url }}"><span class="enc-nome">{{ r.nome }}</span>{% if r.stagione != "" %}<span class="enc-desc">Stagione {{ r.stagione }}</span>{% endif %}</a>
   {%- endfor -%}
