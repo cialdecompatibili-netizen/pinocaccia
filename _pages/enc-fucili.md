@@ -1,6 +1,6 @@
 ---
 layout: enciclopedia-indice
-title: "Enciclopedia dei fucili"
+title: "Enciclopedia fucili"
 enc: fucili
 permalink: /enciclopedia/fucili/
 ---

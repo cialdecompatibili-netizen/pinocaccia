@@ -1,6 +1,6 @@
 ---
 layout: enciclopedia-indice
-title: "Enciclopedia dei mammiferi selvatici"
+title: "Enciclopedia mammiferi"
 enc: mammiferi
 permalink: /enciclopedia/mammiferi/
 ---

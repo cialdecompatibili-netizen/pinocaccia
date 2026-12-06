@@ -1,6 +1,6 @@
 ---
 layout: enciclopedia-indice
-title: "Enciclopedia dei cani da caccia"
+title: "Enciclopedia cani"
 enc: cani
 permalink: /enciclopedia/cani/
 ---

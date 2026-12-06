@@ -1,6 +1,6 @@
 ---
 layout: enciclopedia-indice
-title: "Enciclopedia di norme e licenze"
+title: "Enciclopedia norme"
 enc: normativa
 permalink: /enciclopedia/normativa/
 ---

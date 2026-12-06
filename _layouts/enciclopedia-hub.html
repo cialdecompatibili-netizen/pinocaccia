@@ -12,7 +12,7 @@ NON mettere nomi di enciclopedie fissi qui: tutto arriva dal JSON. Stile: assets
 <div id="main" role="main" class="enc">
   <header class="enc-head">
     <h1>{{ page.title | default: site.data.enciclopedie.titolo }}</h1>
-    <p class="enc-lead">{{ page.description | default: site.data.enciclopedie.descrizione }}</p>
+    
     <div class="enc-search">
       <input type="search" id="enc-qq" placeholder="Cerca in tutte le enciclopedie" autocomplete="off" aria-label="Cerca in tutte le enciclopedie" data-json="{{ '/enciclopedia/indice.json' | relative_url }}">
       <div id="enc-ris" class="enc-ris" hidden></div>

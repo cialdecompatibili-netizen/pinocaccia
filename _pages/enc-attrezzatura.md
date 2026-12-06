@@ -1,6 +1,6 @@
 ---
 layout: enciclopedia-indice
-title: "Enciclopedia dell'attrezzatura"
+title: "Enciclopedia attrezzatura"
 enc: attrezzatura
 permalink: /enciclopedia/attrezzatura/
 ---

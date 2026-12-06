@@ -1,5 +1,5 @@
 ---
 layout: enciclopedia-hub
-title: Enciclopedia della caccia
+title: Enciclopedia
 permalink: /enciclopedia/
 ---
