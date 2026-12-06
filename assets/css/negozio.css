@@ -398,3 +398,9 @@ Testo e azioni hanno il loro padding. Per ingrandire/ridurre: cambia la prima co
   #negozio .nz-riga .nz-icona { min-height: 0; aspect-ratio: 16 / 10; }
   #negozio .nz-riga .nz-testo { padding: .8rem 1rem .2rem; }
 }
+
+/* Centratura shop (categorie, breadcrumb, messaggi, carrello) */
+#negozio { max-width: 1000px; margin-left: auto; margin-right: auto; text-align: center; }
+#negozio .nz-pills, #negozio .nz-brd { justify-content: center; }
+#negozio .nz-cnt, #negozio .nz-vuota, #negozio .nz-vai { text-align: center; }
+#negozio .nz-lista { text-align: left; }
