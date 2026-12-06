@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- assign r = site.data.regioni | where: "slug", page.regione | first -%}
+<link rel="stylesheet" href="{{ '/assets/css/enciclopedia.css' | relative_url }}">
+<div id="main" role="main" class="enc">
+  <nav class="enc-bc"><a href="{{ '/' | relative_url }}">Home</a><span>&rsaquo;</span><a href="{{ '/calendari-venatori/' | relative_url }}">Calendari venatori</a><span>&rsaquo;</span>{{ r.nome }}</nav>
+  <header class="enc-head"><h1>Calendario venatorio {{ r.nome }}</h1>{% if r.stagione != "" %}<p class="enc-lead">Stagione {{ r.stagione }}</p>{% endif %}</header>
+  <div class="enc-corpo">
+    <div class="enc-testo">
+      {%- if r.periodi.size > 0 -%}
+      <h2>Specie e periodi</h2>
+      <table class="enc-tab"><thead><tr><th>Specie</th><th>Periodo</th></tr></thead><tbody>
+      {%- for p in r.periodi -%}<tr><td>{{ p.specie }}</td><td>{{ p.periodo }}</td></tr>{%- endfor -%}
+      </tbody></table>
+      {%- if r.aggiornato != "" -%}<p class="enc-vuoto">Aggiornato il {{ r.aggiornato }}</p>{%- endif -%}
+      {%- else -%}
+      <p class="enc-vuoto">I dati di questa regione sono in aggiornamento. Per i periodi esatti consulta il calendario ufficiale.</p>
+      {%- endif -%}
+      {%- if r.note != "" -%}<p>{{ r.note }}</p>{%- endif -%}
+      <h2>Il quadro nazionale</h2>
+      <p>L'articolo 18 della legge 157/1992 colloca i periodi di caccia tra la terza domenica di settembre e il 31 gennaio, e comunque tra il 1° settembre e il 31 gennaio. Ogni Regione approva ogni anno il proprio calendario, con specie, periodi, giornate, carnieri e orari.</p>
+      <p><a href="{{ '/blog/la-legge-157-92-spiegata-in-breve/' | relative_url }}">La legge 157/92 in breve</a> &middot; <a href="{{ '/blog/come-leggere-un-calendario-venatorio/' | relative_url }}">Come leggere un calendario</a></p>
+      <h2>Fonte ufficiale</h2>
+      {%- if r.fonte != "" -%}<p><a href="{{ r.fonte }}" rel="noopener">Calendario venatorio ufficiale {{ r.nome }}</a></p>
+      {%- else -%}<p><a href="https://www.google.com/search?q=calendario+venatorio+{{ r.nome | uri_escape }}" rel="noopener">Cerca il calendario venatorio ufficiale {{ r.nome }}</a></p>{%- endif -%}
+      <p class="enc-vuoto">Questa pagina non sostituisce il calendario ufficiale: in caso di differenze vale sempre il testo pubblicato dalla Regione.</p>
+    </div>
+    <aside class="enc-scheda">
+      <h3>Strumenti</h3>
+      <p><a href="{{ '/strumenti/orari-caccia/' | relative_url }}?r={{ r.slug }}">Orari alba e tramonto a {{ r.capoluogo }}</a></p>
+      <p><a href="{{ '/strumenti/checklist-caccia/' | relative_url }}">Lista di controllo prima di uscire</a></p>
+      {%- assign np = site.posts | where_exp: "p", "p.categories contains 'Normativa'" | slice: 0, 4 -%}
+      {%- if np.size > 0 -%}<h3>Normativa</h3><ul class="enc-lista-s">{%- for p in np -%}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{%- endfor -%}</ul>{%- endif -%}
+    </aside>
+  </div>
+</div>

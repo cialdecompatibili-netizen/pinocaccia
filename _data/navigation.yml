@@ -16,6 +16,10 @@ main:
     url: /blog/
   - title: "Enciclopedia"
     url: /enciclopedia/
+  - title: "Calendari"
+    url: /calendari-venatori/
+  - title: "Strumenti"
+    url: /strumenti/
   - title: "Shop"
     url: /negozio/
   - title: "Chi siamo"
