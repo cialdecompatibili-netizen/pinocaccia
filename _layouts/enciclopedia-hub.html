@@ -24,9 +24,7 @@ NON mettere nomi di enciclopedie fissi qui: tutto arriva dal JSON. Stile: assets
     {%- assign n = voci_all | where: "enc", e.id | size -%}
     <a class="enc-card" href="{{ '/enciclopedia/' | append: e.id | append: '/' | relative_url }}">
       <span class="enc-ico" aria-hidden="true">{{ e.icona }}</span>
-      <span class="enc-nome">{{ e.nome }}</span>
-      <span class="enc-desc">{{ e.descrizione }}</span>
-      <span class="enc-n">{{ n }} {% if n == 1 %}voce{% else %}voci{% endif %}</span>
+      <span class="enc-nome">Enciclopedia {{ e.breve | downcase }} ({{ n }})</span>
     </a>
     {%- endfor -%}
   </section>
