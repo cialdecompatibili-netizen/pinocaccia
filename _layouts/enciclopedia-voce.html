@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{%- comment -%}
+GUIDA-SVILUPPO: VOCE DI ENCICLOPEDIA (collection `enciclopedia`, file _enciclopedia/<id-enciclopedia>/<voce>.md, indirizzo /enciclopedia/<id>/<voce>/).
+Front matter letto: title, description (frase di apertura, anche meta description), enc (id enciclopedia = cartella), alias (testo "a, b"), foto (percorso o URL),
+scheda (lista di {k, v}: riquadro dati a destra), correlate (lista di "<id>/<voce>"), date, esempio (true = voce di prova, da cancellare prima del lancio).
+Le voci si gestiscono da admin > Enciclopedia > Voci. Se `correlate` e' vuoto mostra altre voci della stessa enciclopedia.
+NON scrivere stili nel corpo delle voci: si usa assets/css/enciclopedia.css.
+{%- endcomment -%}
+{%- assign e = site.data.enciclopedie.enciclopedie | where: "id", page.enc | first -%}
+{%- assign img = page.foto -%}
+<div id="main" role="main" class="enc">
+  <nav class="enc-bc" aria-label="Percorso"><a href="{{ '/' | relative_url }}">Home</a> <span>&rsaquo;</span> <a href="{{ '/enciclopedia/' | relative_url }}">Enciclopedia</a>{% if e %} <span>&rsaquo;</span> <a href="{{ '/enciclopedia/' | append: e.id | append: '/' | relative_url }}">{{ e.breve }}</a>{% endif %} <span>&rsaquo;</span> {{ page.title }}</nav>
+  <article class="enc-voce">
+    <header class="enc-head">
+      {%- if e -%}<p class="enc-kicker">{{ e.nome }}</p>{%- endif -%}
+      <h1>{{ page.title }}</h1>
+      {%- if page.alias -%}<p class="enc-alias">Detto anche: {{ page.alias }}</p>{%- endif -%}
+      {%- if page.description -%}<p class="enc-lead">{{ page.description }}</p>{%- endif -%}
+    </header>
+    <div class="enc-corpo">
+      {%- if page.scheda or img -%}
+      <aside class="enc-scheda" aria-label="Scheda">
+        {%- if img -%}<img src="{% if img contains '://' %}{{ img }}{% else %}{{ img | relative_url }}{% endif %}" alt="{{ page.title | escape }}" loading="lazy">{%- endif -%}
+        {%- if page.scheda -%}
+        <dl>
+          {%- for r in page.scheda -%}<div><dt>{{ r.k }}</dt><dd>{{ r.v }}</dd></div>{%- endfor -%}
+        </dl>
+        {%- endif -%}
+      </aside>
+      {%- endif -%}
+      <div class="enc-testo">{{ content }}</div>
+    </div>
+  </article>
+
+  {%- assign corr = "" | split: "" -%}
+  {%- if page.correlate and page.correlate.size > 0 -%}
+    {%- for c in page.correlate -%}
+      {%- assign rp = "_enciclopedia/" | append: c | append: ".md" -%}
+      {%- assign hit = site.enciclopedia | where: "relative_path", rp | first -%}
+      {%- if hit -%}{%- assign corr = corr | push: hit -%}{%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign stessa = site.enciclopedia | where: "enc", page.enc -%}
+    {%- for d in stessa -%}
+      {%- if d.url != page.url and corr.size < 4 -%}{%- assign corr = corr | push: d -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if corr.size > 0 -%}
+  <section class="enc-correlate">
+    <h2>Voci correlate</h2>
+    <ul class="enc-lista-s">
+      {%- for d in corr -%}<li><a href="{{ d.url | relative_url }}">{{ d.title }}</a></li>{%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
+  <p class="enc-torna"><a href="{{ '/enciclopedia/' | append: page.enc | append: '/' | relative_url }}">&larr; Tutte le voci{% if e %}: {{ e.breve }}{% endif %}</a></p>
+</div>

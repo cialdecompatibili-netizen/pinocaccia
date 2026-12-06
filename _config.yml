@@ -80,6 +80,9 @@ future: true
 # servizi / progetti -> collezioni opzionali (cartelle _servizi/ e _progetti/ da creare se servono,
 #                       gestite da admin > Servizi / Progetti). Se la cartella non esiste: nessun effetto.
 collections:
+  enciclopedia:
+    output: true
+    permalink: /enciclopedia/:path/
   negozio:
     output: true
     permalink: /negozio/:name/

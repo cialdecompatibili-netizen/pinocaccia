@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{%- comment -%}
+GUIDA-SVILUPPO: HUB DELLE ENCICLOPEDIE (pagina /enciclopedia/, file _pages/enciclopedia.md).
+Legge: _data/enciclopedie.json (elenco enciclopedie, UNICA fonte: si gestisce da admin > Enciclopedia > Enciclopedie), collection `enciclopedia` (voci).
+Mostra: ricerca globale (assets/js/enciclopedia.js legge /enciclopedia/indice.json), schede delle enciclopedie con numero di voci, ultime voci.
+NON mettere nomi di enciclopedie fissi qui: tutto arriva dal JSON. Stile: assets/css/enciclopedia.css.
+{%- endcomment -%}
+{%- assign enc_all = site.data.enciclopedie.enciclopedie | sort: "ordine" -%}
+{%- assign voci_all = site.enciclopedia -%}
+<div id="main" role="main" class="enc">
+  <header class="enc-head">
+    <h1>{{ page.title | default: site.data.enciclopedie.titolo }}</h1>
+    <p class="enc-lead">{{ page.description | default: site.data.enciclopedie.descrizione }}</p>
+    <div class="enc-search">
+      <input type="search" id="enc-qq" placeholder="Cerca in tutte le enciclopedie" autocomplete="off" aria-label="Cerca in tutte le enciclopedie" data-json="{{ '/enciclopedia/indice.json' | relative_url }}">
+      <div id="enc-ris" class="enc-ris" hidden></div>
+    </div>
+  </header>
+
+  <section class="enc-grid" aria-label="Enciclopedie">
+    {%- for e in enc_all -%}
+    {%- assign n = voci_all | where: "enc", e.id | size -%}
+    <a class="enc-card" href="{{ '/enciclopedia/' | append: e.id | append: '/' | relative_url }}">
+      <span class="enc-ico" aria-hidden="true">{{ e.icona }}</span>
+      <span class="enc-nome">{{ e.nome }}</span>
+      <span class="enc-desc">{{ e.descrizione }}</span>
+      <span class="enc-n">{{ n }} {% if n == 1 %}voce{% else %}voci{% endif %}</span>
+    </a>
+    {%- endfor -%}
+  </section>
+
+  {%- assign ultime = voci_all | sort: "date" | reverse -%}
+  {%- if ultime.size > 0 -%}
+  <section class="enc-ultime">
+    <h2>Ultime voci</h2>
+    <ul class="enc-lista-s">
+      {%- for d in ultime limit: 8 -%}
+      {%- assign de = enc_all | where: "id", d.enc | first -%}
+      <li><a href="{{ d.url | relative_url }}">{{ d.title }}</a>{% if de %} <span class="enc-tag">{{ de.breve }}</span>{% endif %}</li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
+
+  <div class="enc-body">{{ content }}</div>
+</div>
+<script src="{{ '/assets/js/enciclopedia.js' | relative_url }}" defer></script>

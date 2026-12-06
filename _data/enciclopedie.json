@@ -1,0 +1,62 @@
+{
+  "titolo": "Enciclopedia della caccia",
+  "descrizione": "Le enciclopedie di Pinocaccia: cani, uccelli, mammiferi, armi, munizioni, attrezzatura e norme. Tutte dedicate alla caccia.",
+  "enciclopedie": [
+    {
+      "id": "cani",
+      "nome": "Enciclopedia dei cani da caccia",
+      "breve": "Cani",
+      "icona": "🐕",
+      "ordine": 1,
+      "descrizione": "Razze da ferma, da cerca, da seguita, da riporto e da tana: origini, carattere e impiego."
+    },
+    {
+      "id": "uccelli",
+      "nome": "Enciclopedia degli uccelli",
+      "breve": "Uccelli",
+      "icona": "🐦",
+      "ordine": 2,
+      "descrizione": "Selvatici stanziali e migratori: riconoscimento, habitat e abitudini."
+    },
+    {
+      "id": "mammiferi",
+      "nome": "Enciclopedia dei mammiferi selvatici",
+      "breve": "Mammiferi",
+      "icona": "🦌",
+      "ordine": 3,
+      "descrizione": "Ungulati, lagomorfi e piccoli carnivori: biologia, habitat e gestione."
+    },
+    {
+      "id": "fucili",
+      "nome": "Enciclopedia dei fucili",
+      "breve": "Fucili",
+      "icona": "🎯",
+      "ordine": 4,
+      "descrizione": "Tipi di arma, meccaniche, calibri e componenti spiegati con chiarezza."
+    },
+    {
+      "id": "munizioni",
+      "nome": "Enciclopedia delle munizioni",
+      "breve": "Munizioni",
+      "icona": "💥",
+      "ordine": 5,
+      "descrizione": "Cartucce, pallini, palle e balistica: cosa sono e come si scelgono."
+    },
+    {
+      "id": "attrezzatura",
+      "nome": "Enciclopedia dell'attrezzatura",
+      "breve": "Attrezzatura",
+      "icona": "🎒",
+      "ordine": 6,
+      "descrizione": "Abbigliamento, ottiche, richiami e accessori per la caccia."
+    },
+    {
+      "id": "normativa",
+      "nome": "Enciclopedia di norme e licenze",
+      "breve": "Norme",
+      "icona": "📜",
+      "ordine": 7,
+      "descrizione": "Licenza, calendario venatorio, specie cacciabili e regole da conoscere."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- comment -%}
+GUIDA-SVILUPPO: INDICE DI UNA ENCICLOPEDIA (es. /enciclopedia/cani/). Ogni enciclopedia ha un file _pages/enc-<id>.md con `layout: enciclopedia-indice` e `enc: <id>`
+(lo crea admin > Enciclopedia > Enciclopedie insieme alla riga in _data/enciclopedie.json).
+Legge: la riga con lo stesso id in _data/enciclopedie.json e le voci della collection `enciclopedia` con `enc` uguale.
+Filtro per lettera e ricerca: assets/js/enciclopedia.js; paginazione: assets/js/paginazione.js (data-pg, data-pg-item, data-per = site.per_page).
+Le voci stanno tutte nell'HTML (utile ai motori di ricerca): JS nasconde solo le non corrispondenti.
+{%- endcomment -%}
+{%- assign e = site.data.enciclopedie.enciclopedie | where: "id", page.enc | first -%}
+{%- assign voci = site.enciclopedia | where: "enc", page.enc | sort_natural: "title" -%}
+<link rel="stylesheet" href="{{ '/assets/css/enciclopedia.css' | relative_url }}">
+<div id="main" role="main" class="enc">
+  <nav class="enc-bc" aria-label="Percorso"><a href="{{ '/' | relative_url }}">Home</a> <span>&rsaquo;</span> <a href="{{ '/enciclopedia/' | relative_url }}">Enciclopedia</a> <span>&rsaquo;</span> {{ e.breve | default: page.title }}</nav>
+  <header class="enc-head">
+    <h1>{% if e.icona %}<span class="enc-ico" aria-hidden="true">{{ e.icona }}</span> {% endif %}{{ e.nome | default: page.title }}</h1>
+    <p class="enc-lead">{{ page.description | default: e.descrizione }}</p>
+  </header>
+
+  {%- if voci.size > 0 -%}
+  <div class="enc-filtri">
+    <input type="search" id="enc-q" placeholder="Cerca in questa enciclopedia" autocomplete="off" aria-label="Cerca in questa enciclopedia">
+    <div class="enc-lettere" id="enc-lettere" aria-label="Filtra per lettera"></div>
+  </div>
+  <ul class="enc-elenco" id="enc-elenco">
+    {%- for d in voci -%}
+    {%- assign img = d.foto -%}
+    <li class="enc-item" data-l="{{ d.title | slice: 0 | upcase }}" data-q="{{ d.title | append: ' ' | append: d.alias | append: ' ' | append: d.description | downcase | escape }}">
+      <a href="{{ d.url | relative_url }}">
+        {%- if img -%}<span class="enc-thumb"><img src="{% if img contains '://' %}{{ img }}{% else %}{{ img | relative_url }}{% endif %}" alt="" loading="lazy"></span>{%- endif -%}
+        <span class="enc-t">{{ d.title }}</span>
+        {%- if d.description -%}<span class="enc-d">{{ d.description | truncate: 140 }}</span>{%- endif -%}
+      </a>
+    </li>
+    {%- endfor -%}
+  </ul>
+  <p class="enc-vuoto" id="enc-vuoto" hidden>Nessuna voce corrisponde alla ricerca.</p>
+  {%- else -%}
+  <p class="enc-vuoto">Questa enciclopedia non ha ancora voci. Si aggiungono da admin &gt; Enciclopedia &gt; Voci.</p>
+  {%- endif -%}
+
+  <div class="enc-body">{{ content }}</div>
+</div>
+<script src="{{ '/assets/js/enciclopedia.js' | relative_url }}" defer></script>

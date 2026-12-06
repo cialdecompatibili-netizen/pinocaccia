@@ -1,0 +1,4 @@
+---
+permalink: /enciclopedia/indice.json
+---
+[{% for d in site.enciclopedia %}{"t":{{ d.title | jsonify }},"u":{{ d.url | relative_url | jsonify }},"e":{{ d.enc | jsonify }},"d":{{ d.description | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
